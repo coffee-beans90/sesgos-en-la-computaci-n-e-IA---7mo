@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesgos en la Computación e IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: white;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 2rem;
+            box-sizing: border-box;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            max-width: 1000px;
+            backdrop-filter: blur(12px);
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 100;
+        }
+
+        .btn-nav {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+            padding: 0.8rem 2.2rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background: #a855f7;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            transition: width 0.4s ease;
+            z-index: 1000;
+        }
+
+        .example-box {
+            @apply bg-slate-800/60 p-4 rounded-xl border-l-4 border-purple-500 text-left mb-4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- Slide 0: Portada -->
+    <div class="slide active" id="slide-0">
+        <div class="card">
+            <span class="text-purple-400 font-bold tracking-widest uppercase text-xs mb-4 block">Algoritmos y Ética - La IA también se equivoca</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6">El Espejo <span class="gradient-text">Roto</span></h1>
+            <p class="text-xl text-slate-400 mb-8">Sesgos en la IA y contenidos digitales: ¿Es la tecnología realmente neutra?</p>
+            <div class="flex justify-center gap-8 text-purple-500 opacity-80">
+                <i class="fas fa-robot text-4xl"></i>
+                <i class="fas fa-brain text-4xl"></i>
+                <i class="fas fa-code-branch text-4xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 1: ¿Qué es un Sesgo Algorítmico? -->
+    <div class="slide" id="slide-1">
+        <h2 class="text-4xl font-bold mb-6 text-purple-400">¿Qué es un Sesgo Algorítmico?</h2>
+        <div class="card">
+            <div class="flex flex-col md:flex-row gap-8 items-center text-left">
+                <div class="md:w-1/2">
+                    <p class="text-lg text-slate-300 mb-4">Un sesgo es un <strong>prejuicio</strong> o error sistemático que comete la computadora al procesar datos.</p>
+                    <p class="text-sm text-slate-400">Ocurre porque las computadoras aprenden de nosotros, y si nuestros datos tienen prejuicios, la máquina también los tendrá.</p>
+                </div>
+                <div class="md:w-1/2 bg-purple-500/10 p-6 rounded-2xl border border-purple-500/30">
+                    <h4 class="font-bold mb-2 text-purple-300">La regla de oro:</h4>
+                    <p class="italic text-sm">"Garbage in, garbage out" (Si entra basura, sale basura). Si entrenas una IA con datos injustos, tomará decisiones injustas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Ejemplos en Contenidos Digitales -->
+    <div class="slide" id="slide-2">
+        <h2 class="text-4xl font-bold mb-6 text-purple-400">Sesgos en Contenidos Digitales</h2>
+        <div class="card">
+            <p class="text-sm text-slate-400 mb-6 italic">A veces el contenido digital "privilegia" una mirada y oculta otras sin que nos demos cuenta:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="example-box">
+                    <h4 class="font-bold text-purple-300">Búsquedas de Imágenes</h4>
+                    <p class="text-xs">Si buscas "CEO" o "Científico" y solo aparecen hombres de traje, el algoritmo está ocultando la diversidad de género y etnia que existe en la realidad.</p>
+                </div>
+                <div class="example-box">
+                    <h4 class="font-bold text-purple-300">Filtros de Belleza</h4>
+                    <p class="text-xs">Muchos filtros de redes sociales aclaran la piel o cambian rasgos para parecerse a un solo estándar de belleza, ocultando la diversidad natural.</p>
+                </div>
+                <div class="example-box">
+                    <h4 class="font-bold text-purple-300">Algoritmos de Recomendación</h4>
+                    <p class="text-xs">TikTok o YouTube pueden mostrarte solo personas que se ven o piensan como tú, creando una "burbuja" que oculta otras culturas o puntos de vista.</p>
+                </div>
+                <div class="example-box">
+                    <h4 class="font-bold text-purple-300">Traducción Automática</h4>
+                    <p class="text-xs">Antiguamente, si traducías "El médico y la enfermera" a idiomas sin género, al volver al español la IA asumía que el médico era hombre y la enfermera mujer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: El Sesgo en la IA (Reconocimiento Facial) -->
+    <div class="slide" id="slide-3">
+        <h2 class="text-4xl font-bold mb-6 text-purple-400">Cuando la IA se equivoca</h2>
+        <div class="card text-left">
+            <h3 class="text-xl font-bold text-pink-400 mb-4">Caso Crítico: Reconocimiento Facial</h3>
+            <p class="text-slate-300 mb-4 text-sm leading-relaxed">
+                Se descubrió que algunos sistemas de IA tenían un <strong>35% más de error</strong> al identificar rostros de personas de piel oscura comparado con piel clara.
+            </p>
+            <div class="bg-slate-900/80 p-5 rounded-xl border-l-4 border-pink-500">
+                <p class="font-bold text-sm mb-1">¿Por qué pasó?</p>
+                <p class="text-xs text-slate-400">Porque la IA fue entrenada principalmente con fotos de personas blancas. La máquina simplemente no "aprendió" a ver la diversidad humana.</p>
+            </div>
+            <p class="text-xs mt-4 text-slate-500">* Esto puede causar que alguien sea acusado de un crimen injustamente por un error de software.</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Preguntas Reflexivas -->
+    <div class="slide" id="slide-4">
+        <h2 class="text-4xl font-bold mb-8 text-purple-400">Zona de Debate</h2>
+        <div class="card border-l-4 border-pink-500">
+            <div class="space-y-8 text-left py-4">
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-question-circle text-4xl text-pink-500"></i>
+                    <p class="text-xl font-semibold">Si una IA decide quién entra a un trabajo, ¿crees que es más justa que un humano?</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-users text-4xl text-pink-500"></i>
+                    <p class="text-xl font-semibold">¿Has notado que los anuncios o videos que te salen "asumen" cosas sobre ti?</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-globe-americas text-4xl text-pink-500"></i>
+                    <p class="text-xl font-semibold">¿Qué pasa con las culturas que no están tan presentes en internet? ¿Sus voces se pierden?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Actividad Final -->
+    <div class="slide" id="slide-5">
+        <div class="card border-purple-500 border-2">
+            <h1 class="text-3xl font-extrabold mb-4 gradient-text">Misión: Auditores de Algoritmos</h1>
+            <p class="text-sm mb-6 text-slate-300">Trabajo en <strong>Parejas</strong> o <strong>Equipos de 3</strong>.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="bg-slate-900/50 p-5 rounded-xl border border-purple-500/20">
+                    <h4 class="font-bold text-purple-400 mb-3 text-sm">El Experimento:</h4>
+                    <ol class="text-xs space-y-3 list-decimal list-inside text-slate-300">
+                        <li><strong>Búsqueda Crítica:</strong> Busquen en imágenes de Google: "Personas exitosas" o "Personas inteligentes". ¿Qué ven? ¿Hay diversidad o se repite un patrón?</li>
+                        <li><strong>Análisis de IA:</strong> Pidan a una IA (como ChatGPT) que genere una lista de "Los mejores deportistas de la historia". ¿Cuántas mujeres o personas de diferentes países incluyó?</li>
+                        <li><strong>Detección de Privilegio:</strong> Encuentren un ejemplo de contenido digital que sientan que "oculta" una realidad (ej: solo muestra ciudades ricas, o solo un tipo de familia).</li>
+                    </ol>
+                </div>
+                <div class="bg-slate-900/50 p-5 rounded-xl border border-pink-500/20">
+                    <h4 class="font-bold text-pink-400 mb-3 text-sm">Pautas de Presentación:</h4>
+                    <ul class="text-xs space-y-3 text-slate-300">
+                        <li><i class="fas fa-file-invoice mr-2"></i><strong>Portada:</strong> Asignatura, Integrantes y Fecha.</li>
+                        <li><i class="fas fa-camera mr-2"></i><strong>Capturas:</strong> Muestren los resultados de sus búsquedas y marquen dónde ven el sesgo.</li>
+                        <li><i class="fas fa-lightbulb mr-2"></i><strong>Solución:</strong> ¿Cómo arreglarían ese algoritmo para que sea más justo?</li>
+                        <li><i class="fas fa-share-square mr-2"></i><strong>Entrega:</strong> Subir presentación con imágenes relevantes.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-nav" onclick="prevSlide()">Anterior</button>
+        <button class="btn-nav" onclick="nextSlide()">Siguiente</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+
+        function updateProgress() {
+            const percent = ((currentSlide + 1) / slides.length) * 100;
+            progress.style.width = percent + '%';
+        }
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
